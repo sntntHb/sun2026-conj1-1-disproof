@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{The polynomials $\sum_{k=0}^{n}\binom{n+k}{k}^{m}q^{k}$ are not $q$-log-convex for $m\ge 4$\\[4pt]
+\large A disproof of Conjecture~1.1(i) of Z.-W.~Sun (arXiv:2505.02767v4) for all $m\ge4$}
+\author{Keito Takeyama\\ \small Faculty of Medicine, Hiroshima University, Japan}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Z.-W. Sun conjectured (arXiv:2505.02767v4, Conjecture~1.1(i)) that for every integer
+$m\ge 2$ the polynomial sequence $P_n^{(m)}(q)=\sum_{k=0}^{n}\binom{n+k}{k}^{m}q^{k}$
+$(n\ge 0)$ is $q$-log-convex. We show that this fails for every $m\ge 4$: the
+coefficient of $q^{2}$ in $P_{n-1}^{(m)}(q)P_{n+1}^{(m)}(q)-P_n^{(m)}(q)^{2}$ is negative
+for $n=23$ when $m=4$, for $n=7$ when $m=5$, for $n=5$ when $m=6$, and for $n=4$ when
+$m\ge 7$. We also show that for each fixed $m\ge4$ this coefficient tends to $-\infty$ as
+$n\to\infty$, so there are infinitely many counterexamples. The main theorem is formally
+verified in Lean~4 with Mathlib, and every number in the paper is checked with exact
+integer arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+A sequence $(P_n(q))_{n\ge0}$ of polynomials with real coefficients is called
+\emph{$q$-log-convex} if, for every $n\ge1$, all coefficients of
+\[
+  \Delta_n(q) := P_{n-1}(q)P_{n+1}(q)-P_n(q)^2
+\]
+are nonnegative. This notion, introduced by Liu and Wang, has been studied for many
+classical combinatorial polynomial sequences; for example Chen, Tang, Wang and Yang proved
+that $\bigl(\sum_{k}\binom nk^2q^k\bigr)_{n\ge0}$ is $q$-log-convex.
+
+In arXiv:2505.02767v4 (version of 10 February 2026), Sun stated the following.
+
+\begin{quote}
+\textbf{Conjecture 1.1(i), second part (Sun).} For each integer $m\ge2$ the sequence
+$\bigl(\sum_{k=0}^{n}\binom{n+k}{k}^{m}q^{k}\bigr)_{n\ge0}$ is $q$-log-convex.
+\end{quote}
+
+Write
+\[
+  P_n^{(m)}(q)=\sum_{k=0}^{n}\binom{n+k}{k}^{m}q^{k},\qquad
+  \Delta_n^{(m)}(q)=P_{n-1}^{(m)}(q)P_{n+1}^{(m)}(q)-P_n^{(m)}(q)^2,
+\]
+and let $C_m(n,2)$ be the coefficient of $q^2$ in $\Delta_n^{(m)}(q)$.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge4$ there is an $n\ge1$ with $C_m(n,2)<0$. Hence
+$(P_n^{(m)}(q))_{n\ge0}$ is not $q$-log-convex for any $m\ge4$. More precisely:
+\begin{center}
+\begin{tabular}{c|c|c|l}
+$m$ & $n$ & $C_m(n,2)$ & smallest such $n$?\\\hline
+$4$ & $23$ & $-2\,999\,950$ & yes\\
+$5$ & $7$ & $-499\,140$ & yes\\
+$5$ & $8$ & $-15\,290\,100$ & no\\
+$6$ & $5$ & $-16\,768\,024$ & yes\\
+$7$ & $4$ & $-47\,674\,410$ & yes\\
+$\ge 8$ & $4$ & $21^m+24^m+10^m-25^m-2\cdot15^m<0$ & ---
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{theorem}\label{thm:asym}
+Let $m\ge2$ be fixed and $N=n+1$. Then
+\[
+  C_m(n,2) = -m\Bigl(1-\frac{2m-1}{2^{m-1}}\Bigr)N^{2m-2}+O_m\bigl(N^{2m-3}\bigr)
+  \qquad(N\to\infty).
+\]
+In particular $C_m(n,2)\to-\infty$ for every $m\ge4$, so for each $m\ge4$ the inequality
+$C_m(n,2)<0$ holds for all sufficiently large $n$. For $m=2,3$ the leading coefficient is
+positive.
+\end{theorem}
+
+The cases $m=2$ and $m=3$ of Sun's conjecture are not decided here (see Remark~\ref{rem:open}).
+
+\section{The coefficient of $q^2$}
+
+\begin{lemma}\label{lem:coeff}
+For $m\ge1$ and $n\ge3$,
+\[
+  C_m(n,2)=\binom{n+3}{2}^{m}+\bigl(n(n+2)\bigr)^{m}+\binom{n+1}{2}^{m}
+  -(n+1)^{2m}-2\binom{n+2}{2}^{m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a_{n,k}=\binom{n+k}{k}^m$. For $n\ge3$ all three polynomials
+$P_{n-1}^{(m)},P_n^{(m)},P_{n+1}^{(m)}$ have degree at least $2$, so
+\[
+  [q^2]\,P_{n+1}^{(m)}P_{n-1}^{(m)} = a_{n+1,0}a_{n-1,2}+a_{n+1,1}a_{n-1,1}+a_{n+1,2}a_{n-1,0},
+  \qquad
+  [q^2]\,\bigl(P_n^{(m)}\bigr)^2 = 2a_{n,0}a_{n,2}+a_{n,1}^2 .
+\]
+Since $a_{\ast,0}=1$, $a_{n+1,1}a_{n-1,1}=((n+2)n)^m$, $a_{n,1}^2=(n+1)^{2m}$,
+$a_{n+1,2}=\binom{n+3}{2}^m$, $a_{n-1,2}=\binom{n+1}{2}^m$ and $a_{n,2}=\binom{n+2}2^m$,
+the formula follows.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\emph{The cases $4\le m\le 7$.} Lemma~\ref{lem:coeff} gives the values in the table by
+direct integer evaluation, for instance
+$C_4(23,2)=325^4+575^4+276^4-24^8-2\cdot300^4=-2\,999\,950$. The minimality claims were
+checked by computing the full product $\Delta_n^{(m)}$ for all smaller $n\ge1$ (for
+$n=1,2$ Lemma~\ref{lem:coeff} does not apply and the coefficient is computed directly).
+
+\emph{The case $m\ge8$.} For $n=4$ Lemma~\ref{lem:coeff} gives
+\[
+  C_m(4,2)=21^m+24^m+10^m-25^m-2\cdot15^m .
+\]
+We claim $21^m+24^m<25^m$ for all $m\ge8$. For $m=8$:
+$21^8+24^8=37\,822\,859\,361+110\,075\,314\,176=147\,898\,173\,537<152\,587\,890\,625=25^8$.
+If $21^m+24^m<25^m$, then
+\[
+  21^{m+1}+24^{m+1}\le 24\,(21^m+24^m)<24\cdot25^m<25^{m+1}.
+\]
+Moreover $10^m\le15^m<2\cdot15^m$. Hence
+$C_m(4,2)=(21^m+24^m-25^m)+(10^m-2\cdot15^m)<0$. \qed
+
+\section{Proof of Theorem~\ref{thm:asym}}
+
+With $N=n+1$ we have $\binom{n+3}{2}=\tfrac{(N+1)(N+2)}{2}$, $n(n+2)=N^2-1$,
+$\binom{n+1}{2}=\tfrac{N(N-1)}{2}$ and $\binom{n+2}{2}=\tfrac{N(N+1)}{2}$, so
+\[
+  2^mC_m(n,2)=(N^2+3N+2)^m+(N^2-N)^m-2(N^2+N)^m+2^m\bigl[(N^2-1)^m-N^{2m}\bigr].
+\]
+For $(N^2+\alpha N+\beta)^m$ the coefficients of $N^{2m},N^{2m-1},N^{2m-2}$ are $1$,
+$m\alpha$ and $m\beta+\binom m2\alpha^2$. Therefore the coefficient of $N^{2m}$ on the right
+is $1+1-2=0$, that of $N^{2m-1}$ is $m(3-1-2)=0$, and that of $N^{2m-2}$ is
+\[
+  \Bigl(2m+9\tbinom m2\Bigr)+\tbinom m2-2\tbinom m2-m2^m
+  =2m(2m-1)-m2^m .
+\]
+Dividing by $2^m$ gives the leading coefficient
+$-m+\frac{m(2m-1)}{2^{m-1}}=-m\bigl(1-\frac{2m-1}{2^{m-1}}\bigr)$. It is negative exactly
+when $2^{m-1}>2m-1$, i.e. for $m\ge4$ (for $m=4$ it equals $-1/2$), and positive for
+$m=2,3$. \qed
+
+\begin{remark}\label{rem:open}
+For $m=2,3$ we found no negative coefficient of $\Delta_n^{(m)}(q)$ for $1\le n\le60$.
+This is numerical evidence only; the conjecture for $m=2,3$, and the first part of
+Conjecture~1.1(i) (about $\sum_k\binom nk^3q^k$, $n\ge8$), remain open as far as we know.
+\end{remark}
+
+\section{Verification}
+
+\emph{Exact arithmetic.} The script \texttt{scripts/verify\_disproof.py} uses only Python
+integers. It checks Lemma~\ref{lem:coeff} against the full polynomial products
+($1\le m\le12$, $3\le n\le40$), every value in the table and its minimality, the induction
+for $m\ge8$ (and $C_m(4,2)<0$ for $8\le m\le500$), and the polynomial identity and leading
+coefficient of Theorem~\ref{thm:asym} for $2\le m\le20$.
+
+\emph{Formal proof.} The directory \texttt{lean/} contains a Lean~4 / Mathlib formalization.
+\texttt{SunConj.coeff\_two\_eq} is Lemma~\ref{lem:coeff} for the polynomials
+$P_n^{(m)}\in\mathbb Z[q]$, and \texttt{SunConj.not\_qlogconvex} states
+\[
+  \forall m\ge4,\ \exists n\ge1,\ [q^2]\bigl(P_{n+1}^{(m)}P_{n-1}^{(m)}-(P_n^{(m)})^2\bigr)<0 .
+\]
+The development uses no \texttt{sorry}, \texttt{admit}, \texttt{axiom} or
+\texttt{native\_decide}; \texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Theorem~\ref{thm:asym} is proved on paper
+only and is not formalized.
+
+\section*{Acknowledgements}
+Parts of the computations, the Lean formalization and the drafting were carried out with
+the assistance of an AI system (Claude, Anthropic); all statements were checked by exact
+computation and by the Lean kernel.
+
+\begin{thebibliography}{9}
+\bibitem{Sun}
+Z.-W. Sun, \emph{A family of polynomials and related congruences and series},
+arXiv:2505.02767v4 (2026).
+\bibitem{CTWY}
+W.~Y.~C. Chen, R.~L. Tang, L.~X.~W. Wang, A.~L.~B. Yang, \emph{The $q$-log-convexity of
+the Narayana polynomials of type B}, Adv. in Appl. Math. 44 (2010), 85--110;
+see also arXiv:0810.2247.
+\bibitem{LW}
+L.~L. Liu, Y. Wang, \emph{On the log-convexity of combinatorial sequences},
+Adv. in Appl. Math. 39 (2007), 453--476.
+\bibitem{mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, 367--381.
+\end{thebibliography}
+
+\end{document}
