@@ -1,6 +1,7 @@
 # Disproof of Sun's q-log-convexity conjecture for all m ≥ 4
 
 [![CI](https://github.com/sntntHb/sun2026-conj1-1-disproof/actions/workflows/ci.yml/badge.svg)](https://github.com/sntntHb/sun2026-conj1-1-disproof/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24647197.svg)](https://doi.org/10.5281/zenodo.24647197)
 
 Z.-W. Sun, *A family of polynomials and related congruences and series*,
 [arXiv:2505.02767v4](https://arxiv.org/abs/2505.02767v4) (10 Feb 2026), Conjecture 1.1(i), second part:
@@ -83,6 +84,11 @@ The asymptotic statement is proved on paper and checked by exact polynomial arit
 Sun (2026) の予想 1.1(i) 後半「すべての m ≥ 2 で Σ C(n+k,k)^m q^k が q-対数凸」は、
 m ≥ 4 のすべてで偽です。P_{n+1}P_{n−1} − P_n² の q² の係数が上表の n で負になります。
 Lean 4 で m ≥ 4 全体の反証を `sorry` なしで形式証明しています。m = 2, 3 は未解決です。
+
+## Citation
+
+Archived on Zenodo: concept DOI [10.5281/zenodo.24647197](https://doi.org/10.5281/zenodo.24647197)
+(always resolves to the latest version); v1.0.1: [10.5281/zenodo.24647198](https://doi.org/10.5281/zenodo.24647198).
 
 ## License
 
