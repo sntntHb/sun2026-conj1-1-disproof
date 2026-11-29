@@ -1,0 +1,27 @@
+{
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Takeyama, Keito",
+      "affiliation": "Faculty of Medicine, Hiroshima University"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "title": "The polynomials sum_k C(n+k,k)^m q^k are not q-log-convex for m >= 4: disproof of Sun's Conjecture 1.1(i) (code, Lean 4 formal proof and paper)",
+  "description": "<p>We disprove the second part of Conjecture 1.1(i) of Z.-W. Sun (arXiv:2505.02767v4) for every m &ge; 4. For P_n^{(m)}(q) = &sum;_{k=0}^{n} C(n+k,k)^m q^k, the q^2-coefficient of P_{n-1}P_{n+1} &minus; P_n^2 is negative for (m,n) = (4,23), (5,7), (6,5) and for n = 4 when m &ge; 7, and tends to &minus;&infin; as n &rarr; &infin; for each fixed m &ge; 4.</p><p>The archive contains an exact-integer Python verification, a complete Lean 4/Mathlib formal proof (axioms: propext, Classical.choice, Quot.sound) and the paper. The cases m = 2, 3 remain open.</p>",
+  "keywords": [
+    "q-log-convexity",
+    "binomial coefficients",
+    "counterexample",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2505.02767",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}
